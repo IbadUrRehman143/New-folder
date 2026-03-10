@@ -6,7 +6,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// MySQL Connection
 const db = mysql.createConnection({
     host: 'localhost',
     user: 'root',
@@ -15,11 +14,10 @@ const db = mysql.createConnection({
 });
 
 db.connect((err) => {
-    if (err) return console.error('❌ MySQL Connection Error: ' + err.message);
-    console.log('✅ MySQL Connected Successfully!');
+    if (err) return console.error('❌ MySQL Error: ' + err.message);
+    console.log('✅ MySQL Connected!');
 });
 
-// GET: Load all tasks
 app.get('/api/tasks', (req, res) => {
     db.query('SELECT * FROM tasks ORDER BY id DESC', (err, results) => {
         if (err) return res.status(500).json(err);
@@ -27,7 +25,6 @@ app.get('/api/tasks', (req, res) => {
     });
 });
 
-// POST: Add new task
 app.post('/api/tasks', (req, res) => {
     const { text } = req.body;
     db.query('INSERT INTO tasks (text) VALUES (?)', [text], (err, result) => {
@@ -36,17 +33,12 @@ app.post('/api/tasks', (req, res) => {
     });
 });
 
-// DELETE: Remove task by ID
 app.delete('/api/tasks/:id', (req, res) => {
     const { id } = req.params;
-    console.log("👉 Server receiving delete request for ID:", id);
-    
     db.query('DELETE FROM tasks WHERE id = ?', [id], (err, result) => {
         if (err) return res.status(500).json(err);
-        console.log("✅ Row deleted in MySQL. Rows affected:", result.affectedRows);
         res.json({ success: true });
     });
 });
 
-const PORT = 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
+app.listen(5000, () => console.log(`🚀 Server running on port 5000`));

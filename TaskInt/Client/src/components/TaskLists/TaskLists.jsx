@@ -21,19 +21,15 @@ const TaskLists = ({ tasks, setPage, onLogout, onDelete }) => {
                   <span className="fw-semibold text-dark">{t.text}</span>
                 </div>
                 
-                {/* DELETE BUTTON */}
                 <button 
                   onClick={() => onDelete(t.id)} 
                   className="btn btn-sm btn-outline-danger border-0 p-2"
-                  style={{ cursor: 'pointer', zIndex: 10 }}
                 >
                   <span role="img" aria-label="delete">🗑️</span>
                 </button>
               </div>
             )) : (
-              <div className="bg-white p-5 text-center text-muted italic">
-                Your list is empty.
-              </div>
+              <div className="bg-white p-5 text-center text-muted">Your list is empty.</div>
             )}
           </div>
 

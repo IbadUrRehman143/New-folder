@@ -6,7 +6,6 @@ const CreateTask = ({ onAddTask, setPage }) => {
   const handleAdd = async () => {
     if (taskName.trim()) {
       try {
-        // 1. Backend API ko data bhej rahe hain
         const response = await fetch('http://localhost:5000/api/tasks', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -15,17 +14,14 @@ const CreateTask = ({ onAddTask, setPage }) => {
 
         if (response.ok) {
           console.log("✅ Task saved in MySQL!");
-          // 2. UI update karne ke liye purana function call kar rahe hain
-          onAddTask(taskName); 
           setTaskName("");
-          // 3. Task list par bhej dein
-          setPage('list');
+          onAddTask(); // Ye App.js mein fetchTasks() run karega aur page badal dega
         } else {
-          alert("MySQL mein save nahi ho saka. Server check karein.");
+          alert("MySQL mein save nahi ho saka.");
         }
       } catch (error) {
         console.error("Fetch error:", error);
-        alert("Server band hai! Pehle 'node server.js' chaliye.");
+        alert("Server band hai! Pehle server chaliye.");
       }
     }
   };

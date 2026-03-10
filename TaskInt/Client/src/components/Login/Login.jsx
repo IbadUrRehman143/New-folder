@@ -2,7 +2,7 @@ import React from 'react';
 
 const Login = ({ onLogin }) => {
   return (
-    <div className="container-fluid bg-light vh-100 d-flex align-items-center justify-center">
+    <div className="container-fluid bg-light vh-100 d-flex align-items-center justify-content-center">
       <div className="card shadow-lg border-0 rounded-4 p-4 mx-auto" style={{ maxWidth: '400px', width: '90%' }}>
         <div className="card-body text-center">
           <h2 className="fw-bold mb-2">Welcome Back</h2>
@@ -18,7 +18,7 @@ const Login = ({ onLogin }) => {
             <input type="password" className="form-control form-control-lg rounded-3 fs-6" placeholder="••••••••" />
           </div>
           
-          <button onClick={onLogin} className="btn btn-primary btn-lg w-100 rounded-3 fw-bold shadow-sm py-3 transition-all">
+          <button onClick={onLogin} className="btn btn-primary btn-lg w-100 rounded-3 fw-bold shadow-sm py-3">
             Sign In
           </button>
         </div>

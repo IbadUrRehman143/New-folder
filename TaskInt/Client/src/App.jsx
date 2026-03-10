@@ -12,7 +12,7 @@ function App() {
     try {
       const response = await fetch('http://localhost:5000/api/tasks');
       const data = await response.json();
-      setTasks(data); // State mein [{id: 1, text: '...'}, ...] save hoga
+      setTasks(data); 
     } catch (error) {
       console.error("Load Error:", error);
     }
@@ -20,24 +20,19 @@ function App() {
 
   useEffect(() => {
     fetchTasks();
-  }, [view]);
-
-  const addTask = () => setView('list');
+  }, [view]); // View change hone par data refresh hoga
 
   // DELETE FUNCTION
   const deleteTask = async (id) => {
-    console.log("Button clicked for ID:", id);
-    if (!id) return alert("Error: Task ID missing!");
-
     try {
       const response = await fetch(`http://localhost:5000/api/tasks/${id}`, {
         method: 'DELETE',
       });
 
       if (response.ok) {
-        // Database se delete ho gaya, ab state update karo
-        setTasks(prev => prev.filter(t => t.id !== id));
-        console.log("✅ Task removed from screen and DB");
+        // UI se foran hatane ke liye filter use kiya
+        setTasks((prev) => prev.filter((t) => t.id !== id));
+        console.log("✅ Deleted from UI and Database");
       }
     } catch (error) {
       console.error("Delete request failed:", error);
@@ -47,7 +42,15 @@ function App() {
   return (
     <div className="bg-light min-vh-100">
       {view === 'login' && <Login onLogin={() => setView('create')} />}
-      {view === 'create' && <CreateTask onAddTask={addTask} setPage={setView} />}
+      {view === 'create' && (
+        <CreateTask 
+          onAddTask={() => {
+            fetchTasks(); // Naya task aane par list refresh karo
+            setView('list');
+          }} 
+          setPage={setView} 
+        />
+      )}
       {view === 'list' && (
         <TaskList 
           tasks={tasks} 
